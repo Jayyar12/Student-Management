@@ -15,7 +15,7 @@ export default function DataTable({ columns, data, renderRow, emptyMessage = 'No
                         ))}
                     </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-slate-200">
+                <tbody className="bg-white divide-y divide-slate-200 [&_tr:nth-child(even)]:bg-slate-50/30">
                     {data.length === 0 ? (
                         <tr>
                             <td colSpan={columns.length} className="px-6 py-12 text-center text-sm text-slate-500">

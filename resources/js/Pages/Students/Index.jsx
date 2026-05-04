@@ -115,20 +115,20 @@ export default function Index({ students, courses, filters }) {
                     </div>
                 </div>
 
-                <DataTable 
-                    columns={columns} 
-                    data={students.data} 
-                    renderRow={renderRow} 
-                    emptyMessage="No students match your search." 
+                <DataTable
+                    columns={columns}
+                    data={students.data}
+                    renderRow={renderRow}
+                    emptyMessage="No students match your search."
                 />
-                
+
                 <Pagination links={students.links} />
             </div>
 
             <Modal show={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)} maxWidth="md">
                 <form onSubmit={submit} className="p-6">
                     <h2 className="text-lg font-medium text-slate-900 mb-6">Register New Student</h2>
-                    
+
                     <div className="space-y-4">
                         <div>
                             <InputLabel htmlFor="name" value="Full Name" />
