@@ -11,7 +11,7 @@ class CourseController extends Controller
 {
     public function index()
     {
-        $courses = Course::withCount('students')->paginate(15);
+        $courses = Course::withCount('students')->paginate(12);
 
         return Inertia::render('Courses/Index', [
             'courses' => $courses,

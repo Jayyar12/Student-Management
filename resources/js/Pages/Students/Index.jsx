@@ -162,7 +162,7 @@ export default function Index({ students, courses, filters }) {
                                 value={data.course_id}
                                 onChange={(e) => setData('course_id', e.target.value)}
                             >
-                                <option value="">-- Select Course --</option>
+                                <option value="">Select Course</option>
                                 {courses.map(course => (
                                     <option key={course.id} value={course.id}>{course.course_name}</option>
                                 ))}

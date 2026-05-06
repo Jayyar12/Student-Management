@@ -76,7 +76,7 @@ A web-based Student Management System (SMS) for administrators to manage student
 * Display 'No results found' state when search returns no matches
 
 #### 3.7 Pagination
-* Paginate student list — default 15 records per page
+* Paginate student list — default 12 records per page
 * Navigation controls: Previous, Next, and numbered page links
 * Preserve search/filter parameters across page navigation
 

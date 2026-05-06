@@ -62,7 +62,7 @@ export default function AuthenticatedLayout({ header, children }) {
                         <Link href="/">
                             <ApplicationLogo className="block h-11 w-auto" />
                         </Link>
-                        <span className="ml-3 text-white font-bold text-lg tracking-wider">SMS</span>
+                        <span className="text-lg text-indigo-600 font-bold tracking-wider ml-3">SMS</span>
                     </div>
                     <div className="flex-1 flex flex-col overflow-y-auto pt-5 pb-4">
                         <nav className="mt-2 flex-1 px-2 space-y-1">

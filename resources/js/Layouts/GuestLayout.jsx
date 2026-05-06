@@ -9,7 +9,7 @@ export default function GuestLayout({ children }) {
                     <Link href="/" className="mb-4">
                         <ApplicationLogo className="h-24 w-auto drop-shadow-sm" />
                     </Link>
-                    <h1 className="text-2xl font-extrabold text-center text-slate-800 tracking-tight">
+                    <h1 className="text-2xl font-extrabold text-center text-gray-700 tracking-tight">
                         Student Management System
                     </h1>
                 </div>

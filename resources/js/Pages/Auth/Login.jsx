@@ -102,7 +102,7 @@ export default function Login({ status }) {
                 </div>
 
                 <div className="mt-8">
-                    <PrimaryButton className="w-full justify-center py-3 text-base" disabled={processing}>
+                    <PrimaryButton className="w-full bg-indigo-600 justify-center py-3 text-base" disabled={processing}>
                         Log in
                     </PrimaryButton>
                 </div>

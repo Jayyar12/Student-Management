@@ -248,7 +248,7 @@ export default function Show({ student, subjects, courses }) {
                                 value={enrollForm.data.subject_id}
                                 onChange={(e) => enrollForm.setData('subject_id', e.target.value)}
                             >
-                                <option value="">-- Choose a Subject --</option>
+                                <option value="">Choose a Subject</option>
                                 {subjects.map(subject => (
                                     <option key={subject.id} value={subject.id}>
                                         {subject.code} - {subject.name}

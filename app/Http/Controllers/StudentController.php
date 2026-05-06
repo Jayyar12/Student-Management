@@ -24,7 +24,7 @@ class StudentController extends Controller
             $query->where('course_id', $request->course_id);
         }
 
-        $students = $query->paginate(15)->withQueryString();
+        $students = $query->paginate(12)->withQueryString();
         $courses = Course::all();
 
         return Inertia::render('Students/Index', [

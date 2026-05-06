@@ -11,7 +11,7 @@ class SubjectController extends Controller
 {
     public function index()
     {
-        $subjects = Subject::withCount('enrollments')->paginate(15);
+        $subjects = Subject::withCount('enrollments')->paginate(12);
 
         return Inertia::render('Subjects/Index', [
             'subjects' => $subjects,
