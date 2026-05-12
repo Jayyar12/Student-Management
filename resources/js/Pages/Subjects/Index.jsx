@@ -74,7 +74,8 @@ export default function Index({ subjects }) {
     ];
 
     const renderRow = (subject) => (
-        <tr key={subject.id} className="hover:bg-slate-50 transition-colors">
+        <>
+
             <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-slate-900">{subject.code}</td>
             <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-700">{subject.name}</td>
             <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
@@ -90,7 +91,8 @@ export default function Index({ subjects }) {
                     Delete
                 </button>
             </td>
-        </tr>
+        </>
+
     );
 
     return (

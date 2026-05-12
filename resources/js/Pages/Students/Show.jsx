@@ -93,7 +93,8 @@ export default function Show({ student, subjects, courses }) {
     ];
 
     const renderRow = (enrollment) => (
-        <tr key={enrollment.id} className="hover:bg-slate-50 transition-colors">
+        <>
+
             <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-slate-900">{enrollment.subject.code}</td>
             <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-700">{enrollment.subject.name}</td>
             <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold">
@@ -111,7 +112,8 @@ export default function Show({ student, subjects, courses }) {
                     Remove
                 </button>
             </td>
-        </tr>
+        </>
+
     );
 
     return (
@@ -164,6 +166,7 @@ export default function Show({ student, subjects, courses }) {
                             </div>
                         </div>
                     </div>
+
                 </div>
 
                 {/* Enrollments Section */}

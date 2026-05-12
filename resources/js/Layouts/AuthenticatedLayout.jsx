@@ -4,6 +4,8 @@ import { Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { Dialog, Transition, TransitionChild } from '@headlessui/react';
 import FlashMessage from '@/Components/FlashMessage';
+import { motion, AnimatePresence } from 'framer-motion';
+
 
 export default function AuthenticatedLayout({ header, children }) {
     const user = usePage().props.auth.user;
@@ -71,13 +73,20 @@ export default function AuthenticatedLayout({ header, children }) {
                                     key={item.name}
                                     href={item.href}
                                     className={`${item.active
-                                        ? 'bg-indigo-600 text-white'
-                                        : 'text-slate-300'}
-                                        } group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-300 ease-in-out mb-1`}
+                                        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20'
+                                        : 'text-slate-300 hover:bg-slate-800 hover:text-white'}
+                                        group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-300 ease-in-out mb-1`}
                                 >
-                                    {item.icon(`mr-3 h-5 w-5 flex-shrink-0 ${item.active ? 'text-white' : 'text-slate-400 group-hover:text-slate-300'}`)}
-                                    {item.name}
+                                    <motion.div
+                                        className="flex items-center w-full"
+                                        whileHover={{ x: 4 }}
+                                        whileTap={{ scale: 0.98 }}
+                                    >
+                                        {item.icon(`mr-3 h-5 w-5 flex-shrink-0 ${item.active ? 'text-white' : 'text-slate-400 group-hover:text-slate-300'}`)}
+                                        {item.name}
+                                    </motion.div>
                                 </Link>
+
                             ))}
                         </nav>
                     </div>
@@ -167,13 +176,24 @@ export default function AuthenticatedLayout({ header, children }) {
                     </header>
                 )}
 
-                <main className="flex-1 relative overflow-y-auto focus:outline-none">
+                <main className="flex-1 relative focus:outline-none">
                     <div className="py-6">
                         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-                            {children}
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={usePage().url}
+                                    initial={{ opacity: 0, x: -10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    exit={{ opacity: 0, x: 10 }}
+                                    transition={{ duration: 0.2 }}
+                                >
+                                    {children}
+                                </motion.div>
+                            </AnimatePresence>
                         </div>
                     </div>
                 </main>
+
             </div>
 
             {/* Mobile Slide-over Sidebar (Appropriate DOM Position for Portals) */}

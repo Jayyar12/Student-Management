@@ -31,6 +31,8 @@ A web-based Student Management System (SMS) for administrators to manage student
 | **Styling** | Tailwind CSS | Utility-first responsive design |
 | **Database** | MySQL | Relational, with foreign key constraints |
 | **Architecture** | Monolithic (Inertia) | Laravel handles routing and controllers |
+| **Animation** | Framer Motion | High-performance React animation library |
+
 
 **Note:** Sanctum is configured in SPA authentication mode using session cookies — not token-based API authentication. This is the recommended approach for Inertia.js applications.
 
@@ -145,6 +147,8 @@ A web-based Student Management System (SMS) for administrators to manage student
 | updated_at | TIMESTAMP | nullable | |
 | deleted_at | TIMESTAMP | nullable | SoftDeletes |
 
+
+
 **5.1.3 students**
 | Column | Type | Constraints | Notes |
 | :--- | :--- | :--- | :--- |
@@ -156,6 +160,8 @@ A web-based Student Management System (SMS) for administrators to manage student
 | updated_at | TIMESTAMP | nullable | |
 | deleted_at | TIMESTAMP | nullable | SoftDeletes |
 
+
+
 **5.1.4 subjects**
 | Column | Type | Constraints | Notes |
 | :--- | :--- | :--- | :--- |
@@ -165,6 +171,8 @@ A web-based Student Management System (SMS) for administrators to manage student
 | created_at | TIMESTAMP | nullable | |
 | updated_at | TIMESTAMP | nullable | |
 | deleted_at | TIMESTAMP | nullable | SoftDeletes |
+
+
 
 **5.1.5 enrollments**
 | Column | Type | Constraints | Notes |
@@ -177,6 +185,8 @@ A web-based Student Management System (SMS) for administrators to manage student
 | updated_at | TIMESTAMP | nullable | |
 | deleted_at | TIMESTAMP | nullable | SoftDeletes |
 
+
+
 #### 5.2 Relationships
 | Model | Relationship | Target |
 | :--- | :--- | :--- |
@@ -186,6 +196,8 @@ A web-based Student Management System (SMS) for administrators to manage student
 | Subject | hasMany | Enrollment |
 | Enrollment | belongsTo | Student |
 | Enrollment | belongsTo | Subject |
+
+
 
 #### 5.3 Soft Deletes
 All tables include a deleted_at column managed by Laravel's SoftDeletes trait. Records are archived on delete — not permanently removed. This preserves referential integrity and grade history even after a student or subject is removed from active use.
@@ -267,6 +279,14 @@ All routes except /login and /logout are wrapped in the auth middleware group. E
 * Edit and Delete action buttons per row
 * Empty state message when no records exist
 
+#### 8.5 Animations
+* **Page Transitions**: Smooth fade and slide effects during route navigation using `AnimatePresence`.
+* **Staggered Entry**: Dashboard cards and table rows appear with sequential delays for a premium feel.
+* **Spring Physics**: Modals use organic spring-based scaling and translation (damping: 35, stiffness: 250).
+* **Micro-interactions**: Subtle `whileHover` and `whileTap` scaling on all interactive buttons and navigation links.
+* **Progress Indicators**: Flash messages include an animated progress bar synced with auto-dismissal.
+
+
 ---
 
 ### 9. System Feature Implementation
@@ -293,5 +313,7 @@ All routes except /login and /logout are wrapped in the auth middleware group. E
 
 #### 9.4 Styling
 * Tailwind CSS utility classes throughout
-* Light background on table headers, hover effect on rows
+* Light background on table headers, animated hover effect on rows
+* Framer Motion integrated for all layout and component transitions
 * Responsive breakpoints at md (768px) and lg (1024px)
+

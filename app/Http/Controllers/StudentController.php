@@ -43,6 +43,8 @@ class StudentController extends Controller
     public function show(Student $student)
     {
         $student->load(['course', 'enrollments.subject']);
+
+
         $subjects = Subject::all();
         $courses = Course::all();
         

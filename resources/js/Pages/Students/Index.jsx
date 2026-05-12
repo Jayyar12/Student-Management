@@ -62,7 +62,8 @@ export default function Index({ students, courses, filters }) {
     ];
 
     const renderRow = (student) => (
-        <tr key={student.id} className="hover:bg-slate-50 transition-colors">
+        <>
+
             <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">{student.name}</td>
             <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-600">{student.email}</td>
             <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
@@ -75,7 +76,8 @@ export default function Index({ students, courses, filters }) {
                     View Details
                 </Link>
             </td>
-        </tr>
+        </>
+
     );
 
     return (
